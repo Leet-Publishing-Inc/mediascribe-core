@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.leet-publishing-inc/mediascribe-core",
+  "name": "app.railway.up.mediascribe-site-production/mediascribe-core",
   "title": "MediaScribe Core",
   "description": "Local audio & podcast transcription, RSS feed inspector, and deterministic chapter/action digest.",
   "websiteUrl": "https://mediascribe-site-production.up.railway.app",
