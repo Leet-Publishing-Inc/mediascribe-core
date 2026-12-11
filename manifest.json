@@ -1,0 +1,68 @@
+{
+  "manifest_version": "0.3",
+  "name": "mediascribe-core",
+  "display_name": "MediaScribe Core",
+  "version": "1.0.0",
+  "description": "Local audio & podcast transcription, RSS feed inspector, and deterministic chapter/action digest.",
+  "author": {
+    "name": "Leet Publishing",
+    "url": "https://mediascribe-site-production.up.railway.app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Leet-Publishing-Inc/mediascribe-core.git"
+  },
+  "homepage": "https://mediascribe-site-production.up.railway.app",
+  "support": "https://github.com/Leet-Publishing-Inc/mediascribe-core/issues",
+  "server": {
+    "type": "python",
+    "entry_point": "src/mediascribe/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "python",
+        "${__dirname}/src/mediascribe/server.py"
+      ],
+      "env": {
+        "PYTHONPATH": "${__dirname}/src"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "inspect_podcast_feed",
+      "description": "Inspect a public podcast RSS/Atom feed and list episodes with audio enclosure and podcast:transcript URLs."
+    },
+    {
+      "name": "transcribe_media",
+      "description": "Transcribe a local audio/video file or direct public media URL using faster-whisper int8 (tiny or base only)."
+    },
+    {
+      "name": "extract_chapters_and_actions",
+      "description": "Deterministically segment a transcript into chapters, key takeaways, timestamped quotes, action items, and Markdown show notes."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  },
+  "keywords": [
+    "mcp",
+    "whisper",
+    "faster-whisper",
+    "podcast",
+    "transcription",
+    "audio",
+    "rss"
+  ],
+  "license": "MIT"
+}

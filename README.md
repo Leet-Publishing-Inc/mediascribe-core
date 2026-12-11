@@ -1,18 +1,20 @@
 # MediaScribe Core (MIT)
 
-Local audio & podcast transcription, public podcast RSS feed inspection, and deterministic chapter/action-item digest MCP server and CLI. Runs locally with `faster-whisper` (`int8`, `tiny` and `base` models only) — **zero external API keys and zero social scraping**.
+Local audio & podcast transcription, public podcast RSS feed inspection, and deterministic chapter/action-item digest MCP server and CLI. Runs locally with `faster-whisper` (`int8`, `tiny` and `base` models only), with **zero external API keys and zero social scraping**.
+
+**Following more than one show?** The [MediaScribe Pro Kit](https://mediascribe-site-production.up.railway.app) watches a list of podcast feeds, transcribes each new episode once, and posts the digest to Slack or Discord. From $29, one payment, 14-day refund.
 
 ## What's Included (MIT Core)
 
-- **`inspect_podcast_feed`** — Parses public podcast RSS/Atom feeds via a hardened SSRF-safe pinned-IP client with fail-closed `robots.txt` compliance. Extracts audio enclosures and publisher-supplied Podcasting 2.0 `<podcast:transcript>` links when present.
-- **`transcribe_media`** — Transcribes local audio/video files (`.mp3`, `.m4a`, `.wav`, `.ogg`, `.mp4`) or direct public media URLs using `faster-whisper` (`int8`, `beam_size=1`, `tiny` or `base` only; `small`/larger models are excluded). When a feed publishes its own `<podcast:transcript>` (SRT/VTT/JSON/TXT), MediaScribe can fetch and parse that publisher transcript directly; otherwise it transcribes the audio locally.
-- **`extract_chapters_and_actions`** — Deterministic, zero-API-key analyzer that segments transcripts into timestamped chapters, key takeaways, notable quotes, action items, and Markdown show notes.
-- **`feeds/sample-3.yaml`** — 3 public tech/AI/business podcast RSS feeds (`Talk Python To Me`, `Practical AI`, `Acquired`), verified 2026-12-11 (2/2 consecutive GitHub runner passes).
+- **`inspect_podcast_feed`**: Parses public podcast RSS/Atom feeds via a hardened SSRF-safe pinned-IP client with fail-closed `robots.txt` compliance. Extracts audio enclosures and publisher-supplied Podcasting 2.0 `<podcast:transcript>` links when present.
+- **`transcribe_media`**: Transcribes local audio/video files (`.mp3`, `.m4a`, `.wav`, `.ogg`, `.mp4`) or direct public media URLs using `faster-whisper` (`int8`, `beam_size=1`, `tiny` or `base` only; `small`/larger models are excluded). When a feed publishes its own `<podcast:transcript>` (SRT/VTT/JSON/TXT), MediaScribe can fetch and parse that publisher transcript directly; otherwise it transcribes the audio locally.
+- **`extract_chapters_and_actions`**: Deterministic, zero-API-key analyzer that segments transcripts into timestamped chapters, key takeaways, notable quotes, action items, and Markdown show notes.
+- **`feeds/sample-3.yaml`**: 3 public tech/AI/business podcast RSS feeds (`Talk Python To Me`, `Practical AI`, `Acquired`), verified 2026-12-11 (2/2 consecutive GitHub runner passes).
 
-## Measured Runner Performance (`ubuntu-latest`, Run `48802312953`)
+## Measured Runner Performance (`ubuntu-latest`, Runs `48802312953` & `48803088664`)
 
-- **Local `faster-whisper base int8` (`cpu_threads=2`, clean-unzip install, runs `48802312953` & `48803088664`):** Decoded a real 8.96-minute NPR *The Indicator* episode (`537.5s`) at **12.9x to 25.25x real time on a 9-minute English podcast on 2 cores** (`21.3s–41.7s`, `164` segments).
-- **Publisher `<podcast:transcript>` fast-path:** Fetched, parsed, and extracted 8 chapters + 8 action items from a 62.75-minute *Talk Python To Me* episode (`3,765.1s`) in **`0.49s`**.
+- **Local `faster-whisper base int8` (`cpu_threads=2`, clean-unzip install, runs `48802312953` & `48803088664`):** Decoded a real 8.96-minute NPR *The Indicator* episode (`537.5s`) at **12.9x to 25.25x real time on a 9-minute English podcast on 2 cores** (`21.3s to 41.7s`, `164` segments).
+- **Publisher `<podcast:transcript>` fast-path (run `48803088664`):** Fetched, parsed, and extracted 8 chapters + 8 action items from a 62.75-minute *Talk Python To Me* episode (`3,765.1s`) in **`0.30s`**.
 
 ## Model Weights & Offline Usage
 
@@ -66,7 +68,7 @@ Add to your MCP client config:
 
 ## MediaScribe Pro Kits (Optional Paid Add-On)
 
-Full details & checkout: **[https://mediascribe-site-production.up.railway.app](https://mediascribe-site-production.up.railway.app)** — sold by **RealSpeak.ai (Leet Publishing, Inc.)** (statement descriptor `REALSPEAKAI`), with a plain **14-day no-questions-asked full refund**:
+Full details & checkout: **[https://mediascribe-site-production.up.railway.app](https://mediascribe-site-production.up.railway.app)**, sold by **RealSpeak.ai (Leet Publishing, Inc.)** (statement descriptor `REALSPEAKAI`), with a plain **14-day no-questions-asked full refund**:
 
 - **`run_feed_batch_digest`** MCP tool & `mediascribe batch` CLI with atomic per-feed GUID state (never double-transcribes), per-run episode budget cap (`--max-episodes-total`, default 5), and Slack/Discord webhook delivery
 - **Indie Pro Kit ($29 one-time, 1 user):** 25 verified podcast feeds (`feeds/indie-25.yaml`, 8 with publisher `<podcast:transcript>`, verified 2026-12-11), `docker/Dockerfile` + `docker/docker-compose.yml` (bakes Hugging Face `base int8` weights into your local Docker image at build time), and daily GitHub Actions workflow
@@ -74,4 +76,4 @@ Full details & checkout: **[https://mediascribe-site-production.up.railway.app](
 
 ## License
 
-MIT — Copyright (c) 2026 Leet Publishing, Inc.
+MIT. Copyright (c) 2026 Leet Publishing, Inc.

@@ -1,0 +1,14 @@
+.venv/
+.serena/
+.idea/
+.mcp_publisher_token
+uv.lock
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+*.mcpb
+*.zip
