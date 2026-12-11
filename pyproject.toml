@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mediascribe-mcp"
+version = "1.0.0"
+description = "Local audio & podcast transcription, RSS feed inspector, and deterministic chapter/action-item digest MCP server and CLI (faster-whisper int8, zero external API keys)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Leet Publishing, Inc. (RealSpeak.ai)" }
+]
+keywords = ["mcp", "model-context-protocol", "whisper", "faster-whisper", "podcast", "transcription", "audio", "rss", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+  "faster-whisper>=1.1.0,<2.0.0",
+  "mcp>=1.2.0,<2.0.0",
+  "PyYAML>=6.0,<7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+mediascribe = "mediascribe.cli:main"
+mediascribe-mcp = "mediascribe.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

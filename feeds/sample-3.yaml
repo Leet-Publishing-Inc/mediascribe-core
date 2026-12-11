@@ -1,0 +1,17 @@
+# MediaScribe Sample Pack (3 feeds)
+# Included with MIT Core & Pro Kits
+# Count: 3 public podcast RSS feeds (3 publish publisher-supplied <podcast:transcript> tags; others transcribe locally via faster-whisper).
+# Verified-on: 2026-12-11 (2/2 consecutive ubuntu-latest runner passes: robots.txt-allowed + HTTP 200 RSS + verified audio enclosure).
+feeds:
+  - name: "Talk Python To Me"
+    category: engineering
+    rssUrl: "https://talkpython.fm/episodes/rss"
+    hasPodcastTranscript: true
+  - name: "Practical AI"
+    category: ai-tech
+    rssUrl: "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm"
+    hasPodcastTranscript: true
+  - name: "Acquired"
+    category: saas-founders
+    rssUrl: "https://feeds.transistor.fm/acquired"
+    hasPodcastTranscript: true

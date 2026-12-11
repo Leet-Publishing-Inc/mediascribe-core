@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Leet-Publishing-Inc/mediascribe-core",
+  "description": "Local audio & podcast transcription, RSS feed inspector, and deterministic chapter/action-item digest MCP server (faster-whisper int8, zero external API keys).",
+  "repository": {
+    "url": "https://github.com/Leet-Publishing-Inc/mediascribe-core",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "mediascribe-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
