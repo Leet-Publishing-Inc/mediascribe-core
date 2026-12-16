@@ -1,5 +1,7 @@
 # MediaScribe Core (MIT)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-leet-publishing-inc-mediascribe-core-b1d7352e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-leet-publishing-inc-mediascribe-core-b1d7352e)
+
 Local audio & podcast transcription, public podcast RSS feed inspection, and deterministic chapter/action-item digest MCP server and CLI. Runs locally with `faster-whisper` (`int8`, `tiny` and `base` models only), with **zero external API keys and zero social scraping**.
 
 **Following more than one show?** The [MediaScribe Pro Kit](https://mediascribe-site-production.up.railway.app) watches a list of podcast feeds, transcribes each new episode once, and posts the digest to Slack or Discord. From $29, one payment, 14-day refund.
