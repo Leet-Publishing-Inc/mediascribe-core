@@ -1,5 +1,7 @@
 # MediaScribe Core (MIT)
 
+[![MediaScribe MCP server](https://glama.ai/mcp/servers/Leet-Publishing-Inc/mediascribe-core/badges/score.svg)](https://glama.ai/mcp/servers/Leet-Publishing-Inc/mediascribe-core)
+
 Local audio & podcast transcription, public podcast RSS feed inspection, and deterministic chapter/action-item digest MCP server and CLI. Runs locally with `faster-whisper` (`int8`, `tiny` and `base` models only), with **zero external API keys and zero social scraping**.
 
 **Following more than one show?** The [MediaScribe Pro Kit](https://mediascribe-site-production.up.railway.app) watches a list of podcast feeds, transcribes each new episode once, and posts the digest to Slack or Discord. From $29, one payment, 14-day refund.
@@ -65,6 +67,13 @@ Add to your MCP client config:
   }
 }
 ```
+
+## Try It on Glama
+
+MediaScribe Core is listed on [Glama's MCP Server Directory](https://glama.ai/mcp/servers/Leet-Publishing-Inc/mediascribe-core), where you can:
+
+- Browse all three MCP tools (`inspect_podcast_feed`, `transcribe_media`, `extract_chapters_and_actions`) and check its quality score.
+- Test the server online using Glama's [MCP Inspector](https://glama.ai/mcp/inspector) before installing it locally.
 
 ## MediaScribe Pro Kits (Optional Paid Add-On)
 
